@@ -1,4 +1,4 @@
-const progress = window.PixelPartyProgress;
+const progress = window.PixelPartyProgress || (() => { const k='pixelPartyProgressV1', read=()=>JSON.parse(localStorage.getItem(k)||'{"xp":0,"owned":["candy"],"equippedTheme":"candy","highScores":{}}'), write=d=>localStorage.setItem(k,JSON.stringify(d)); return { earn:n=>{const d=read();d.xp+=n;write(d)}, finish:(g,s)=>{const d=read();d.highScores[g]=Math.max(d.highScores[g]||0,s);d.xp+=Math.max(5,Math.floor(s/2));write(d)}, setupThemeSelect:s=>{const d=read();s.value=d.owned.includes(d.equippedTheme)?d.equippedTheme:'candy'} }; })();
 const canvas = document.querySelector('#board');
 const ctx = canvas.getContext('2d');
 const scoreEl = document.querySelector('#score');
